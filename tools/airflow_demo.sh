@@ -17,4 +17,5 @@ python -m pipeline.cli init --shift 0
 airflow dags test drift_ab 2026-01-01
 python -m pipeline.cli init --shift 1
 airflow dags test drift_ab 2026-01-02
+python tools/check_dag.py
 python -m pipeline.cli status

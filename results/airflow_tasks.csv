@@ -1,0 +1,11 @@
+scenario,run_id,task_id,state
+control,manual__2026-01-01T00:00:00+00:00,check_drift,success
+control,manual__2026-01-01T00:00:00+00:00,train_pycaret,skipped
+control,manual__2026-01-01T00:00:00+00:00,validate_and_stage,skipped
+control,manual__2026-01-01T00:00:00+00:00,flask_ab,skipped
+control,manual__2026-01-01T00:00:00+00:00,analyze_and_decide,skipped
+shift,manual__2026-01-02T00:00:00+00:00,check_drift,success
+shift,manual__2026-01-02T00:00:00+00:00,train_pycaret,success
+shift,manual__2026-01-02T00:00:00+00:00,validate_and_stage,success
+shift,manual__2026-01-02T00:00:00+00:00,flask_ab,success
+shift,manual__2026-01-02T00:00:00+00:00,analyze_and_decide,success

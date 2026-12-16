@@ -1,0 +1,12 @@
+{
+  "run": "3272eb9ce8674a6ba734671fec4537ec",
+  "winner": "K Neighbors Classifier",
+  "metrics": {
+    "cv_accuracy": 0.98,
+    "psi": 5.461721531751577,
+    "valid_accuracy": 0.98,
+    "valid_recall": 0.9733333333333334,
+    "valid_auc": 0.9994666666666666
+  },
+  "batch": "9940a5e7bb390a4a660c030145096966a43ca123fc248d7d35d33ecfdf8108ba"
+}

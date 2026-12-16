@@ -111,7 +111,7 @@ def sample(n, improve):
     for arm in "AB":
         for i in range(n):
             truth = i % 2
-            pred = truth if arm == "B" and improve else int(i % 4 >= 2)
+            pred = (truth if i else 1) if arm == "B" and improve else int(i % 4 >= 2)
             rows.append(dict(user_id=arm+str(i), arm=arm, truth=truth, prediction=pred,
                              probability=float(pred)))
     return pd.DataFrame(rows)

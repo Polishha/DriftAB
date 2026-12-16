@@ -1,0 +1,80 @@
+{
+  "A": {
+    "n": 316,
+    "correct": 211,
+    "errors": 105,
+    "accuracy": 0.6677215189873418,
+    "precision": 0.6144578313253012,
+    "recall": 0.9444444444444444,
+    "f1": 0.7445255474452555,
+    "roc_auc": 0.870350328683662,
+    "confusion": [
+      [
+        58,
+        96
+      ],
+      [
+        9,
+        153
+      ]
+    ],
+    "errors_per_1000": 332.27848101265823
+  },
+  "B": {
+    "n": 284,
+    "correct": 276,
+    "errors": 8,
+    "accuracy": 0.971830985915493,
+    "precision": 0.952054794520548,
+    "recall": 0.9928571428571429,
+    "f1": 0.972027972027972,
+    "roc_auc": 0.9910714285714286,
+    "confusion": [
+      [
+        137,
+        7
+      ],
+      [
+        1,
+        139
+      ]
+    ],
+    "errors_per_1000": 28.169014084507005
+  },
+  "accuracy_diff": 0.3041094669281512,
+  "recall_diff": 0.04841269841269846,
+  "ci95": [
+    0.24787029443171954,
+    0.3595370532582274
+  ],
+  "test": "Pearson chi-square",
+  "chi2": 90.49178359182754,
+  "p_value": 1.8574663789971623e-21,
+  "welch_p": 7.99887715620341e-24,
+  "errors_avoided_per_1000": 304.1094669281512,
+  "thresholds": {
+    "alpha": 0.05,
+    "min_gain": 0.5,
+    "min_per_arm": 250,
+    "max_recall_drop": 0.02
+  },
+  "checks": {
+    "enough_data": true,
+    "both_classes": true,
+    "significant": true,
+    "gain": false,
+    "recall": true
+  },
+  "promote": false,
+  "experiment": "ab-174ace16f4a4",
+  "versions": {
+    "A": "1",
+    "B": "2"
+  },
+  "start": "2026-12-16T11:49:25.536742+00:00",
+  "end": "2026-12-16T11:49:40.198229+00:00",
+  "registry_after": {
+    "2": "Archived",
+    "1": "Production"
+  }
+}

@@ -9,5 +9,6 @@ __pycache__/
 *.db
 mlruns/
 *.pkl
+!models/best_model.pkl
 .DS_Store
 .vscode/

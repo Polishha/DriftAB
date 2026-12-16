@@ -1,0 +1,13 @@
+.venv/
+.env
+.runtime/
+.airflow/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+*.db
+mlruns/
+*.pkl
+.DS_Store
+.vscode/

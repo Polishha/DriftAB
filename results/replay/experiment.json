@@ -1,0 +1,9 @@
+{
+  "active": true,
+  "A": "1",
+  "B": "2",
+  "experiment": "ab-aae7e89c3a74",
+  "b_percent": 50,
+  "baseline_run": "5d71cbedc2fc49db878efc0e4e981fd2",
+  "candidate_run": "aae7e89c3a74451a93fb970016729e37"
+}

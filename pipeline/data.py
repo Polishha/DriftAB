@@ -83,3 +83,23 @@ def monitor():
     print("PSI = %.5f, порог = %.2f, переобучение = %s" %
           (stats["psi"], c.THRESHOLD, stats["retrain"]))
     return c.save("drift", stats)
+
+
+def validate_partitions():
+    """Проверка до обучения. Тестовые метки не участвуют в отборе модели."""
+    seen = set()
+    for name in ("reference", "current", "valid", "ab"):
+        df = load(name)
+        if df.empty or set(df.columns) != set(c.FEATURES + ["y"]):
+            raise ValueError(f"{name}: ожидаются 64 признака и метка y")
+        if df.index.has_duplicates or df.index.hasnans or seen.intersection(df.index):
+            raise ValueError(f"{name}: пропуск, дубликат или пересечение идентификаторов")
+        seen.update(df.index)
+        x = df[c.FEATURES].to_numpy(dtype=float)
+        if not np.isfinite(x).all() or x.max() > 16 or x.min() < 0:
+            raise ValueError(f"{name}: яркости должны быть в диапазоне от 0 до 16")
+        if not df.y.isin([0, 1]).all():
+            raise ValueError(f"{name}: недопустимая метка")
+        if name != "ab" and df.y.nunique() != 2:
+            raise ValueError(f"{name}: для обучения и валидации нужны оба класса")
+    return len(seen)

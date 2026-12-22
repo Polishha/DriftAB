@@ -8,7 +8,7 @@ from mlflow.tracking import MlflowClient
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, recall_score, roc_auc_score
 from . import config as c
-from .data import load
+from .data import load, validate_partitions
 
 EXPERIMENT = "digits-automl"
 CANDIDATES = ("lr", "rf", "et", "knn", "lightgbm")
@@ -76,9 +76,8 @@ def train():
         raise RuntimeError("Обучение разрешено только после обнаружения дрейфа")
     if hashlib.sha256((c.BASE / "current.csv").read_bytes()).hexdigest() != drift["batch"]:
         raise RuntimeError("После проверки изменилась партия. Повторите мониторинг.")
+    validate_partitions()
     train, valid = load("current"), load("valid")
-    if not train.index.intersection(valid.index).empty:
-        raise ValueError("Утечка между обучением и валидацией")
     setup_tracking()
     exp = ClassificationExperiment()
     exp.setup(data=train.reset_index(drop=True), test_data=valid.reset_index(drop=True),

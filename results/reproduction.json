@@ -1,0 +1,33 @@
+{
+  "original_experiment": "ab-3272eb9ce867",
+  "replay_experiment": "ab-aae7e89c3a74",
+  "start": "2026-12-22T07:57:21.676436+00:00",
+  "end": "2026-12-22T07:58:36.861488+00:00",
+  "matched_predictions": 600,
+  "http_200": 1200,
+  "airflow_tasks_match": true,
+  "ab_metrics_match": true,
+  "accuracy": {
+    "A": 0.6677215189873418,
+    "B": 0.971830985915493
+  },
+  "registry_after": {
+    "2": "Production",
+    "1": "Archived"
+  },
+  "cv_ranking": [
+    "knn",
+    "et",
+    "rf",
+    "lightgbm",
+    "lr"
+  ],
+  "cv_differences_excluding_time": [
+    {
+      "algorithm": "lr",
+      "metric": "AUC",
+      "original": "0.960058",
+      "replay": "0.960322"
+    }
+  ]
+}

@@ -151,3 +151,28 @@ def test_recall_guard():
     result = compare(rows)
     assert result["checks"]["gain"] and not result["checks"]["recall"]
     assert not result["promote"]
+
+
+def test_complete_input_contract():
+    data.prepare(1)
+    assert data.validate_partitions() == 1797
+
+
+@pytest.mark.parametrize("problem", ["id_overlap", "duplicate", "range", "label", "missing"])
+def test_invalid_batch(problem):
+    data.prepare(1)
+    path = c.BASE / "ab.csv"
+    frame = pd.read_csv(path)
+    if problem == "id_overlap":
+        frame.loc[0, "id"] = data.load("current").index[0]
+    elif problem == "duplicate":
+        frame.loc[0, "id"] = frame.loc[1, "id"]
+    elif problem == "range":
+        frame.loc[0, "px00"] = 17
+    elif problem == "label":
+        frame.loc[0, "y"] = -1
+    else:
+        frame = frame.drop(columns=["px17"])
+    frame.to_csv(path, index=False)
+    with pytest.raises(ValueError):
+        data.validate_partitions()
